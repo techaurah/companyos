@@ -1,0 +1,58 @@
+# CompanyOS production path (documented default is a plain FastAPI
+# self-host). Local development does not need this file: Sqlite is the
+# local checkpointer default and the API demo runs in-memory.
+#
+#   docker compose up api postgres
+#   docker compose --profile observability up   # adds self-hosted Langfuse
+#
+# The api service uses the stock python image and installs the project
+# from the mounted source, which keeps this file free of a separate
+# Dockerfile. For a hardened deployment, bake the same commands into an
+# image instead of mounting the source tree.
+
+services:
+  api:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: >
+      sh -c "pip install --no-cache-dir -e . &&
+             uvicorn companyos.api.app:create_app --factory
+             --host 0.0.0.0 --port 8000"
+    environment:
+      COMPANYOS_MODEL: ${COMPANYOS_MODEL:-fake}
+      DATABASE_URL: postgresql://companyos:companyos@postgres:5432/companyos
+      COMPANYOS_TRACING: ${COMPANYOS_TRACING:-off}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: companyos
+      POSTGRES_PASSWORD: companyos
+      POSTGRES_DB: companyos
+    volumes:
+      - companyos-pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  # Optional observability backend (MIT core). Tracing only flows here
+  # when COMPANYOS_TRACING=on and an OTLP endpoint is configured.
+  langfuse:
+    image: langfuse/langfuse:latest
+    profiles: ["observability"]
+    environment:
+      DATABASE_URL: postgresql://companyos:companyos@postgres:5432/companyos
+      NEXTAUTH_SECRET: change-me-in-production
+      SALT: change-me-in-production
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+
+volumes:
+  companyos-pgdata:
