@@ -1,7 +1,7 @@
 """Unit tests for the Social Media department."""
 
-from companyos.departments.social import dept
-from companyos.departments.social.graph import build_social_graph
+from deptos.departments.social import dept
+from deptos.departments.social.graph import build_social_graph
 
 
 class FakeModel:

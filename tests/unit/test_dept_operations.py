@@ -6,8 +6,8 @@ SRC = Path(__file__).resolve().parents[2] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from companyos.departments.operations.dept import decompose, run, standup_digest
-from companyos.departments.operations.graph import build_operations_graph
+from deptos.departments.operations.dept import decompose, run, standup_digest
+from deptos.departments.operations.graph import build_operations_graph
 
 
 class FakeModel:

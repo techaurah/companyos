@@ -21,11 +21,11 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
 
 graph_module = pytest.importorskip(
-    "companyos.graph.company_graph",
+    "deptos.graph.company_graph",
     reason="company graph module not built yet",
 )
 fake_module = pytest.importorskip(
-    "companyos.models.fake",
+    "deptos.models.fake",
     reason="fake model module not built yet",
 )
 

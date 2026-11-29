@@ -6,8 +6,8 @@ SRC = Path(__file__).resolve().parents[2] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from companyos.departments.advertising.dept import execute_approved, run
-from companyos.departments.advertising.graph import build_advertising_graph
+from deptos.departments.advertising.dept import execute_approved, run
+from deptos.departments.advertising.graph import build_advertising_graph
 
 COPY = (
     "VARIANT 1: Missed enquiries cost clinics patients. Reply in minutes.\n"

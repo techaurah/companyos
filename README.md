@@ -1,4 +1,4 @@
-# CompanyOS
+# DeptOS
 
 An open-source, LangGraph-based business operating system: one system
 that runs a whole small business through AI department agents,
@@ -13,7 +13,7 @@ publicly, sends external messages, or deploys code stops at an approval
 gate and waits for the owner. Drafts, research, and internal reports run
 on their own.
 
-CompanyOS is built for small businesses, agencies, and solo founders who
+DeptOS is built for small businesses, agencies, and solo founders who
 cannot hire a full team, and for the Python and LangGraph builders who
 want to extend it.
 
@@ -22,7 +22,7 @@ want to extend it.
 The agent frameworks (CrewAI, AG2, the OpenAI Agents SDK, LangGraph
 itself) ship orchestration and no business departments. The "AI company"
 projects that do ship roles mostly simulate a software team, or manage
-external coding agents you bring yourself. CompanyOS fills a different
+external coding agents you bring yourself. DeptOS fills a different
 gap:
 
 - **Working departments, not shells.** Advertising, Social Media,
@@ -123,7 +123,7 @@ pytest -q
 Run the API (missions, thread state, and the approval inbox over HTTP):
 
 ```bash
-uvicorn companyos.api.app:create_app --factory --port 8000
+uvicorn deptos.api.app:create_app --factory --port 8000
 ```
 
 Then start a mission with `POST /missions`, inspect it with
@@ -138,7 +138,7 @@ LangGraph Agent Server can run the identical graph code.
 
 ## Approval policy
 
-The policy is a deterministic table in `src/companyos/approvals/`,
+The policy is a deterministic table in `src/deptos/approvals/`,
 checked before any gated action, never left to model judgement:
 
 | Action | Behaviour |

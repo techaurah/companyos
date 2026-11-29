@@ -2,9 +2,9 @@
 
 import pytest
 
-from companyos.approvals import pending_approvals, requires_approval
-from companyos.models import FakeCompanyModel, get_model
-from companyos.state import ApprovalRequest
+from deptos.approvals import pending_approvals, requires_approval
+from deptos.models import FakeCompanyModel, get_model
+from deptos.state import ApprovalRequest
 
 
 @pytest.mark.parametrize(
@@ -86,7 +86,7 @@ def test_fake_model_tracks_calls_and_tokens():
 
 
 def test_get_model_defaults_to_fake(monkeypatch):
-    monkeypatch.delenv("COMPANYOS_MODEL", raising=False)
+    monkeypatch.delenv("DEPTOS_MODEL", raising=False)
     model = get_model(tier="executive")
     assert isinstance(model, FakeCompanyModel)
     assert model.tier == "executive"
@@ -98,6 +98,6 @@ def test_get_model_returns_passed_model():
 
 
 def test_get_model_unknown_provider_is_a_clear_error(monkeypatch):
-    monkeypatch.setenv("COMPANYOS_MODEL", "skynet")
-    with pytest.raises(RuntimeError, match="Unknown COMPANYOS_MODEL"):
+    monkeypatch.setenv("DEPTOS_MODEL", "skynet")
+    with pytest.raises(RuntimeError, match="Unknown DEPTOS_MODEL"):
         get_model()

@@ -1,7 +1,7 @@
 """Unit tests for the Research department."""
 
-from companyos.departments.research import dept
-from companyos.departments.research.graph import build_research_graph
+from deptos.departments.research import dept
+from deptos.departments.research.graph import build_research_graph
 
 
 class FakeModel:

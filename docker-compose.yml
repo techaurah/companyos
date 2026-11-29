@@ -1,4 +1,4 @@
-# CompanyOS production path (documented default is a plain FastAPI
+# DeptOS production path (documented default is a plain FastAPI
 # self-host). Local development does not need this file: Sqlite is the
 # local checkpointer default and the API demo runs in-memory.
 #
@@ -18,12 +18,12 @@ services:
       - .:/app
     command: >
       sh -c "pip install --no-cache-dir -e . &&
-             uvicorn companyos.api.app:create_app --factory
+             uvicorn deptos.api.app:create_app --factory
              --host 0.0.0.0 --port 8000"
     environment:
-      COMPANYOS_MODEL: ${COMPANYOS_MODEL:-fake}
-      DATABASE_URL: postgresql://companyos:companyos@postgres:5432/companyos
-      COMPANYOS_TRACING: ${COMPANYOS_TRACING:-off}
+      DEPTOS_MODEL: ${DEPTOS_MODEL:-fake}
+      DATABASE_URL: postgresql://deptos:deptos@postgres:5432/deptos
+      DEPTOS_TRACING: ${DEPTOS_TRACING:-off}
     ports:
       - "8000:8000"
     depends_on:
@@ -32,21 +32,21 @@ services:
   postgres:
     image: postgres:16
     environment:
-      POSTGRES_USER: companyos
-      POSTGRES_PASSWORD: companyos
-      POSTGRES_DB: companyos
+      POSTGRES_USER: deptos
+      POSTGRES_PASSWORD: deptos
+      POSTGRES_DB: deptos
     volumes:
-      - companyos-pgdata:/var/lib/postgresql/data
+      - deptos-pgdata:/var/lib/postgresql/data
     ports:
       - "5432:5432"
 
   # Optional observability backend (MIT core). Tracing only flows here
-  # when COMPANYOS_TRACING=on and an OTLP endpoint is configured.
+  # when DEPTOS_TRACING=on and an OTLP endpoint is configured.
   langfuse:
     image: langfuse/langfuse:latest
     profiles: ["observability"]
     environment:
-      DATABASE_URL: postgresql://companyos:companyos@postgres:5432/companyos
+      DATABASE_URL: postgresql://deptos:deptos@postgres:5432/deptos
       NEXTAUTH_SECRET: change-me-in-production
       SALT: change-me-in-production
     ports:
@@ -55,4 +55,4 @@ services:
       - postgres
 
 volumes:
-  companyos-pgdata:
+  deptos-pgdata:

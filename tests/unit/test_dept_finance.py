@@ -6,8 +6,8 @@ SRC = Path(__file__).resolve().parents[2] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from companyos.departments.finance.dept import execute_approved, run
-from companyos.departments.finance.graph import build_finance_graph
+from deptos.departments.finance.dept import execute_approved, run
+from deptos.departments.finance.graph import build_finance_graph
 
 
 class FakeModel:

@@ -1,8 +1,8 @@
 """Unit tests for the pure routers, department assignment, and guards."""
 
-from companyos.graph import budget_guard, collect_router, dispatch_router
-from companyos.graph.company_graph import assign_department
-from companyos.state import BudgetState, Task
+from deptos.graph import budget_guard, collect_router, dispatch_router
+from deptos.graph.company_graph import assign_department
+from deptos.state import BudgetState, Task
 
 
 def _task(task_id, department="research", status="queued", title="Task"):

@@ -10,9 +10,9 @@ from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
 
-from companyos.graph import build_company_graph
-from companyos.models import FakeCompanyModel
-from companyos.state import BudgetState, CompanyProfile, Task
+from deptos.graph import build_company_graph
+from deptos.models import FakeCompanyModel
+from deptos.state import BudgetState, CompanyProfile, Task
 
 
 def _research_run(task, context, model):

@@ -1,4 +1,4 @@
-# CompanyOS architecture
+# DeptOS architecture
 
 A condensed contributor guide. The full research, with the reasoning,
 alternatives, and sources, lives in the project's research file
@@ -7,7 +7,7 @@ the short version a contributor needs before opening the code.
 
 ## A. Graph topology
 
-CompanyOS is a two-level hierarchy, supervisor style at both levels, built
+DeptOS is a two-level hierarchy, supervisor style at both levels, built
 from core LangGraph only (`StateGraph`, `Command`, `Send`). The archived
 langgraph-supervisor package is never used.
 
@@ -125,12 +125,12 @@ department-internal leaks into company state.
 ## C. Repo layout
 
 ```text
-companyos/
+deptos/
 ├── README.md, LICENSE (Apache-2.0), pyproject.toml
 ├── langgraph.json            optional Agent Server path, same builders
 ├── docker-compose.yml        api, postgres, langfuse (optional profile)
 ├── .env.example
-├── src/companyos/
+├── src/deptos/
 │   ├── state/                schema.py, records.py, reducers.py
 │   ├── graph/                company_graph.py, routing.py, guards.py
 │   ├── departments/          base.py plus one package per department,
@@ -170,6 +170,6 @@ The order the system was built in, and the order to extend it:
 8. Docker Compose hardening and docs.
 
 Credit: condensed from `research/langgraph-architecture.md` sections
-A to D (TechAura CompanyOS research, 2026-11-29), which also records
+A to D (TechAura DeptOS research, 2026-11-29), which also records
 the pattern comparison (supervisor, swarm, hierarchical teams), the
 persistence and approval-gate mechanics, and the sources consulted.

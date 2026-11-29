@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from fastapi.testclient import TestClient
 from langgraph.types import Command
 
-from companyos.api.app import create_app
+from deptos.api.app import create_app
 
 
 class _Interrupt:

@@ -6,8 +6,8 @@ SRC = Path(__file__).resolve().parents[2] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from companyos.departments.engineering.dept import execute_approved, run
-from companyos.departments.engineering.graph import build_engineering_graph
+from deptos.departments.engineering.dept import execute_approved, run
+from deptos.departments.engineering.graph import build_engineering_graph
 
 
 class FakeModel:
@@ -39,7 +39,7 @@ def test_engineering_produces_feasibility_note_and_code():
     assert note is not None and note["content"]
     code = artifact_by_kind(result, "code_branch")
     assert code is not None
-    assert code["uri"] == "branch://companyos/eng-1"
+    assert code["uri"] == "branch://deptos/eng-1"
 
 
 def test_engineering_code_artifact_parses_as_python():
@@ -77,7 +77,7 @@ def test_engineering_execute_approved_is_dry_run():
     assert result["status"] == "done"
     report = artifact_by_kind(result, "report")
     assert report["content"]["status"] == "prepared_dry_run"
-    assert report["content"]["branch"] == "branch://companyos/eng-4"
+    assert report["content"]["branch"] == "branch://deptos/eng-4"
 
 
 def test_engineering_graph_compiles():

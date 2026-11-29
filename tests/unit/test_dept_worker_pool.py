@@ -6,8 +6,8 @@ SRC = Path(__file__).resolve().parents[2] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from companyos.departments.worker_pool.dept import run, run_many
-from companyos.departments.worker_pool.graph import (
+from deptos.departments.worker_pool.dept import run, run_many
+from deptos.departments.worker_pool.graph import (
     build_worker_pool_fanout_graph,
     build_worker_pool_graph,
 )

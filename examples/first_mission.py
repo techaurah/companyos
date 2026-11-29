@@ -1,6 +1,6 @@
 """First mission: launch a lead follow-up service for clinics.
 
-This is the worked example from the CompanyOS department blueprint, run
+This is the worked example from the DeptOS department blueprint, run
 fully offline. The company graph runs on the deterministic FakeCompanyModel
 with an in-memory checkpointer: Research builds an evidence pack, Finance
 checks the budget, Content drafts the service page, and Social drafts a
@@ -125,7 +125,7 @@ TASKS = {
 
 def _load_model():
     try:
-        from companyos.models.fake import FakeCompanyModel
+        from deptos.models.fake import FakeCompanyModel
 
         return FakeCompanyModel()
     except Exception:
@@ -207,7 +207,7 @@ def _demo_departments() -> dict:
 
 
 def _build_graph(model):
-    from companyos.graph.company_graph import build_company_graph
+    from deptos.graph.company_graph import build_company_graph
 
     try:
         return build_company_graph(

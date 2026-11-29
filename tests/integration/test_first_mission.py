@@ -21,7 +21,7 @@ from langgraph.types import Command
 
 def _builder():
     module = pytest.importorskip(
-        "companyos.graph.company_graph",
+        "deptos.graph.company_graph",
         reason="company graph module not built yet (core builder still running)",
     )
     return module.build_company_graph
@@ -29,7 +29,7 @@ def _builder():
 
 def _model():
     try:
-        from companyos.models.fake import FakeCompanyModel
+        from deptos.models.fake import FakeCompanyModel
 
         return FakeCompanyModel()
     except Exception:

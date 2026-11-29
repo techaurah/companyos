@@ -1,1 +1,1 @@
-{"dependencies":["."],"env":".env","graphs":{"company":"./src/companyos/graph/company_graph.py:build_company_graph"}}
+{"dependencies":["."],"env":".env","graphs":{"company":"./src/deptos/graph/company_graph.py:build_company_graph"}}

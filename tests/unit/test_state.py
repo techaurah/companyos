@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from companyos.state import (
+from deptos.state import (
     BudgetState,
     CompanyState,
     DepartmentState,

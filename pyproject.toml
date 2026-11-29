@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "companyos"
-version = "0.1.0"
-description = "CompanyOS: an agentic AI business operating system built on LangGraph. One system that runs a whole small business through department agents with human approval gates."
+name = "deptos"
+version = "0.1.1"
+description = "DeptOS: an agentic AI business operating system built on LangGraph. One system that runs a whole small business through department agents with human approval gates."
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
 dependencies = [

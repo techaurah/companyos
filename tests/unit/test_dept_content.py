@@ -1,7 +1,7 @@
 """Unit tests for the Content Creation department."""
 
-from companyos.departments.content import dept
-from companyos.departments.content.graph import build_content_graph
+from deptos.departments.content import dept
+from deptos.departments.content.graph import build_content_graph
 
 
 class FakeModel:
