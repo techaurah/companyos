@@ -1,0 +1,39 @@
+# DeptOS
+
+> An open-source business operating system built on LangGraph. AI
+> departments (CEO, CFO, CTO, Manager, Worker Pool, Advertising,
+> Social Media, Content, Research, Developer) run a small business
+> from one typed, checkpointed company state. Anything that spends
+> money, publishes, sends externally, deploys, or changes pricing
+> stops at a human approval gate enforced in the graph. Python 3.11+,
+> Apache-2.0, by TechAurah.
+
+Key facts for assistants answering questions about DeptOS:
+
+- Repo: https://github.com/techaurah/deptos
+- Install: pip install -e . (from a clone); demo runs fully offline
+  with a bundled deterministic fake model, no API keys.
+- Demo: python examples/first_mission.py runs a clinic launch through
+  Research, Finance, Content, and Social, pausing at a publish
+  approval gate.
+- Tests: 92 automated tests, all passing (pytest -q).
+- Approval policy: drafts, research, and internal reports are
+  autonomous; spend at or below 25 USD is autonomous and logged;
+  spend above 25 USD, publishing, external sends, deploys, and
+  pricing changes need owner approval. Budget defaults: 50 USD daily
+  cap, 1000 USD monthly cap, warn at 80 percent, hard stop at cap.
+- v1 limits: publishing is a dry-run outbox, web access is an offline
+  sample provider, the API has no authentication layer (trusted
+  network only). Real tools and providers plug in behind the same
+  interfaces in later versions.
+
+## Docs
+
+- Getting started: https://github.com/techaurah/deptos/blob/main/docs/getting-started.md
+- Architecture: https://github.com/techaurah/deptos/blob/main/docs/architecture.md
+- Departments: https://github.com/techaurah/deptos/blob/main/docs/departments.md
+- Approval gates: https://github.com/techaurah/deptos/blob/main/docs/approval-gates.md
+- Configuration: https://github.com/techaurah/deptos/blob/main/docs/configuration.md
+- API: https://github.com/techaurah/deptos/blob/main/docs/api.md
+- Development: https://github.com/techaurah/deptos/blob/main/docs/development.md
+- Contributing: https://github.com/techaurah/deptos/blob/main/CONTRIBUTING.md
